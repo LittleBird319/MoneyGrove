@@ -3,6 +3,10 @@ static class Tests {
   static int fails = 0;
   static void Check(bool ok, string what){ Console.WriteLine((ok?"PASS ":"FAIL ")+what); if(!ok) fails++; }
   static int Main(){
+    // The tests expect US dollars and US dates, whatever the computer running them is set to.
+    var us = new System.Globalization.CultureInfo("en-US");
+    System.Threading.Thread.CurrentThread.CurrentCulture = us; System.Threading.Thread.CurrentThread.CurrentUICulture = us;
+    System.Globalization.CultureInfo.DefaultThreadCurrentCulture = us; System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = us;
     var b = new Budget(); b.FixUp();
     var chk = new Account{Name="Checking", StartingBalance=100m};
     var sav = new Account{Name="Savings", Type=AccountTypes.Savings, StartingBalance=500m};

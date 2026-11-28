@@ -9,6 +9,7 @@ static class LaterTests {
     var chk = new Account{Name="Checking", StartingBalance=3000m, StartingDate="2026-11-01", Buffer=100m}; b.Accounts.Add(chk);
     // Alex's example: money to Sam, dated December 1, entered November 25.
     var t = TxnEditor.Apply(b, chk, new TxnDraft{Kind=TxnDraft.KindOut, Payee="Sam", Amount=250m, Date=D(2026,12,1), Cleared=true}, null, true);
+    t.CreatedAt = "2026-11-25T09:00:00";   // typed in on the 25th, whatever day the computer says it is
     Check(Ledger.Total(b, chk) == 3000m && Ledger.Cleared(b, chk) == 3000m, "dated December 1: the total and cleared balances don't change yet");
     Check(Ledger.Projected(b, chk) == 2750m && Ledger.LastLater(b, chk) == D(2026,12,1), "the projected balance includes it");
     Check(S.AccountRow(chk, 3000m, 3000m, 2750m, D(2026,12,1)) == "Checking, $3,000.00, by December 1 $2,750.00", "Home says the balance now and by December 1");
@@ -23,6 +24,7 @@ static class LaterTests {
     Check(TxnEditor.Check(b, chk, new TxnDraft{Kind=TxnDraft.KindOut, Amount=2800m, Date=D(2026,11,25)}, null) == null, "entering $2,800 today, $3,000 now with a $100 buffer: no warning");
     // Income dated later asks where it goes on its day, not now; and it's noticed when that day comes.
     var pay = TxnEditor.Apply(b, chk, new TxnDraft{Kind=TxnDraft.KindIn, Payee="Paycheck", Amount=900m, Date=D(2026,11,28)}, null, true);
+    pay.CreatedAt = "2026-11-25T09:30:00";
     Check(!Baskets.AsksWhereItGoes(b, pay), "a paycheck dated November 28 doesn't ask about baskets yet");
     Check(Ledger.Arrived(b, D(2026,11,25)).Count == 0, "nothing has arrived yet on the 25th");
     Schedule.TodayOverride = D(2026,11,28);
