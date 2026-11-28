@@ -1,0 +1,14 @@
+Description,,Summary Amt.
+Beginning balance as of 10/01/2026,,"1,000.00"
+Total credits,,"1,200.00"
+Total debits,,"-687.70"
+Ending balance as of 10/31/2026,,"1,512.30"
+
+Date,Description,Amount,Running Bal.
+10/01/2026,Beginning balance as of 10/01/2026,,"1,000.00"
+10/02/2026,"GREEN MOUNTAIN GROCERY 10/01 PURCHASE","-45.20","954.80"
+10/03/2026,"ACME CO DES:PAYROLL ID:XXXXX","1,200.00","2,154.80"
+10/05/2026,"CITY WATER DEPT DES:BILL PAY","-38.60","2,116.20"
+10/09/2026,"Online Banking transfer to SAV 1234","-100.00","2,016.20"
+10/15/2026,"RENT PAYMENT ONLINE","-450.00","1,566.20"
+10/20/2026,"BOOKSHOP","-53.90","1,512.30"

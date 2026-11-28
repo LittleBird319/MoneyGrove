@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?OFX OFXHEADER="200" VERSION="220" SECURITY="NONE" OLDFILEUID="NONE" NEWFILEUID="NONE"?>
+<OFX>
+  <CREDITCARDMSGSRSV1>
+    <CCSTMTTRNRS>
+      <TRNUID>0</TRNUID>
+      <CCSTMTRS>
+        <CURDEF>USD</CURDEF>
+        <BANKTRANLIST>
+          <DTSTART>20261001000000.000</DTSTART>
+          <DTEND>20261031000000.000</DTEND>
+          <STMTTRN>
+            <TRNTYPE>DEBIT</TRNTYPE>
+            <DTPOSTED>20261002000000.000</DTPOSTED>
+            <TRNAMT>-45.20</TRNAMT>
+            <FITID>CC-1</FITID>
+            <NAME>GREEN MOUNTAIN GROCERY</NAME>
+          </STMTTRN>
+          <STMTTRN>
+            <TRNTYPE>DEBIT</TRNTYPE>
+            <DTPOSTED>20261012000000.000</DTPOSTED>
+            <TRNAMT>-38.17</TRNAMT>
+            <FITID>CC-2</FITID>
+            <NAME>GAS STATION 55</NAME>
+          </STMTTRN>
+          <STMTTRN>
+            <TRNTYPE>CREDIT</TRNTYPE>
+            <DTPOSTED>20261028000000.000</DTPOSTED>
+            <TRNAMT>250.00</TRNAMT>
+            <FITID>CC-3</FITID>
+            <NAME>PAYMENT THANK YOU</NAME>
+          </STMTTRN>
+        </BANKTRANLIST>
+        <LEDGERBAL>
+          <BALAMT>-266.53</BALAMT>
+          <DTASOF>20261031000000.000</DTASOF>
+        </LEDGERBAL>
+      </CCSTMTRS>
+    </CCSTMTTRNRS>
+  </CREDITCARDMSGSRSV1>
+</OFX>

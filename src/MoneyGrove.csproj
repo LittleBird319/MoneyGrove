@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- For building on Windows with Visual Studio or "dotnet build". The release .exe is built with build.sh. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Money Grove</AssemblyName>
+    <RootNamespace>MoneyGrove</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="Accessibility" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,53 @@
+{
+#ver 1.1
+#StartBal 500.00
+#MinBal 25.00
+#AccNum 0000000000
+#inst Sample Bank
+#NextImport 01/01/80
+}
+ZBT 0
+D10/01/26
+T-12.50
+CX
+PCorner Cafe
+Ndining
+Mlunch with a friend
+LDining:cafe
+^
+ZBT 0
+D10/02/26
+T1,250.00
+CX
+PAcme Payroll
+Ndeposit
+M
+LIncome:pay
+^
+ZBT 0
+D10/03/26
+T-100.00
+CX
+Ptransfer to savings
+Ntransfer
+Mmonthly saving
+Lsavings
+^
+ZBT 0
+D10/05/26
+T-60.00
+C 
+PCity Power
+Nbill
+Melectric
+Lbill:electric
+^
+ZBT 0
+D10/06/26
+T-7.25
+C 
+PBookshop
+N1042
+M
+Lbooks
+^

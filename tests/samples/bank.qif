@@ -1,0 +1,29 @@
+!Type:Bank
+D10/ 2'26
+T-45.20
+CX
+PGreen Mountain Grocery
+LFood:Groceries
+^
+D10/ 3'26
+T1,200.00
+PPayroll Acme Co
+LIncome
+^
+D10/ 5'26
+U-38.60
+T-38.60
+N1042
+PCity Water Dept
+LUtilities
+^
+D10/ 9'26
+T-100.00
+PTransfer
+L[Savings]
+^
+D10/20'26
+T-44.90
+PBookshop
+MA birthday present
+^
