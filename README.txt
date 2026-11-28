@@ -1,7 +1,7 @@
 Money Grove
 Grow your own way.
 
-Version 4.8. Money Grove now has its core (accounts, transactions, clearing, transfers and the overdraw warning), bills and income, sounds, baskets and goals, leftovers at the end of the month, importing statements (PDF, CSV, OFX, QFX and QIF), reports, pictures for sighted users, a practice budget, its own voice for when a screen reader stops working, a password for your budget, and sharing a budget with someone, one at a time. More stages follow (see "What's coming").
+Version 4.9. Money Grove now has its core (accounts, transactions, clearing, transfers and the overdraw warning), bills and income, sounds, baskets and goals, leftovers at the end of the month, importing statements (PDF, CSV, OFX, QFX and QIF), reports, pictures for sighted users, a practice budget, its own voice for when a screen reader stops working, a password for your budget, and sharing a budget with someone, one at a time. More stages follow (see "What's coming").
 
 
 == Installing ==
@@ -447,7 +447,22 @@ To let more than one copy run without being asked, turn on "Allow more than one 
 
 Versions go 0.1, 0.2 and so on up to 0.9, then 1.0, 1.1 up to 1.9, then 2.0, and so on. Help, What's new (F3) lists what changed in each version, and Help, About says which version you have.
 
-Updates are set aside for now. To move to a new version, run its installer; it replaces the program and leaves your budgets alone.
+To move to a new version, use Help, Check for updates (see "Updates" below), or run the new installer by hand; either way it replaces the program and leaves your budgets alone.
+
+
+== Updates ==
+
+Money Grove only goes online to look for updates, and only when you ask it to or you've turned on the check at opening.
+
+Help, Check for updates looks for a newer version. If there is one, it says which version it is and what's new in it, and you choose Install now, Not now (ask me next time), or Skip this version. Skipped versions are still offered when you check from the Help menu yourself.
+
+Install now downloads the installer, checks it against its published SHA-256 fingerprint (if it doesn't match, it's deleted and not run), saves and backs up your open budget, closes Money Grove, installs the new version, and opens Money Grove again. Your budgets, backups and settings are never changed. When it opens, it tells you which version you now have, and F3 shows what's new.
+
+Help, Check for updates when Money Grove opens turns the check at opening on or off; it's off to start with. It's also in Settings. If you're offline, nothing happens.
+
+Updates come from the Money Grove page on GitHub (github.com/LittleBird319/MoneyGrove, under Releases). If you'd rather not use updates, leave the check at opening off and don't choose Check for updates; Money Grove then never goes online.
+
+Versions before 4.9 can't update themselves. Install 4.9 by hand once, and updates come from inside Money Grove after that.
 
 
 == Adding an account ==
@@ -473,7 +488,7 @@ Accounts, Close account. If there is money left, you choose: move it to another 
 
 == What's coming ==
 
-Stages 1 to 13 are done. Later stages, roughly in this order:
+Stages 1 to 14 are done. Later stages, roughly in this order:
 Changing keys.
 Scanned PDF statements, when someone needs them.
 
@@ -486,6 +501,6 @@ On Windows: open src\MoneyGrove.csproj in Visual Studio, or run "dotnet build" i
 
 == Making a new version (for the creator) ==
 
-Raise VersionNumber in src\Program.cs (0.2, then 0.3, and so on; after 0.9 comes 1.0) and the AssemblyVersion just above it (0.3.0.0 for 0.3). Add a paragraph to WhatsNewText in src\Strings.cs. Then run build.sh.
+Raise VersionNumber in src\Program.cs (0.2, then 0.3, and so on; after 0.9 comes 1.0) and the AssemblyVersion just above it (0.3.0.0 for 0.3). Add a paragraph to WhatsNewText in src\Strings.cs. Then run build.sh. It builds the installer and update.json in the dist folder.
 
-The updater is in the source (src\Updater.cs) but switched off until a place to publish updates is chosen.
+To publish: create a GitHub release tagged v and the version (v4.9, then v5.0) and attach the installer MoneyGrove-Setup-VERSION.exe and update.json from the dist folder. Money Grove looks for update.json at github.com/LittleBird319/MoneyGrove/releases/latest/download/update.json, so the newest release must have both files attached. Test an update by pointing "UpdateFeedUrl" in settings.json at a test update.json.

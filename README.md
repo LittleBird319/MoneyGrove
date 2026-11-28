@@ -10,7 +10,7 @@ Money Grove is a budgeting app for Windows, made to work well with screen reader
 - Gentle sounds alongside speech, with a second sound set for people with hearing difficulties
 - Your data stays in files on your own computer
 
-Current version: 4.8
+Current version: 4.9
 
 The full guide is in [README.txt](README.txt). Inside the app, press F1 for help and F2 for the read me.
 

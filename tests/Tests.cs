@@ -97,6 +97,7 @@ static class Tests {
     fails += BadgeTests.Run();
     fails += PaidOffTests.Run();
     fails += InterestTests.Run();
+    fails += UpdaterTests.Run();
     fails += ScreenPictureTests.Run();
         fails += LaterTests.Run();
         fails += PracticeTests.Run();

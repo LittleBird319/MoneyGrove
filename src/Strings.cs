@@ -2025,6 +2025,8 @@ namespace MoneyGrove
 
         public const string WhatsNewText =
             "What's new in Money Grove\n\n"
+            + "Version 4.9: updates\n"
+            + "Money Grove can now update itself. Help, Check for updates looks for a newer version and tells you what's new in it; nothing is downloaded or installed unless you choose Install now. Installing saves and backs up your budget first, closes Money Grove, installs, and opens it again, and it never changes your budgets or settings. The download is checked against its published fingerprint before it runs. There's also a choice to look each time Money Grove opens, in Settings and in the Help menu, off to start with. Money Grove goes online only for these checks. If you have an earlier version, run this version's installer once by hand; after that, updates come from inside Money Grove.\n\n"
             + "Version 4.8: sounds when money moves\n"
             + "Marking a bill or income paid or received played its money sound twice. It now plays once. The soft pluck now plays after the money out sound whenever the bird carries fruit to a basket: when you save money going out (not a transfer, which carries water) and when you mark a bill paid. As a safety, the same sound asked for again within a second and a half is skipped, and Help, Sound check says so when that happens.\n\n"
             + "Version 4.7: ripening\n"

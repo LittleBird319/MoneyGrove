@@ -34,14 +34,14 @@ namespace MoneyGrove
 
     public static class Updater
     {
-        /// <summary>Updates are set aside for now: when false, the Help menu has no update choices and nothing goes online.</summary>
-        public const bool Enabled = false;
+        /// <summary>When false, the Help menu has no update choices and nothing goes online.</summary>
+        public const bool Enabled = true;
 
         /// <summary>
-        /// Where update.json is published. Empty until Money Grove is published online.
-        /// For testing, "UpdateFeedUrl" in the app's settings.json overrides it.
+        /// Where update.json is published: it is attached to each release on GitHub, and "latest" always
+        /// points at the newest release. For testing, "UpdateFeedUrl" in the app's settings.json overrides it.
         /// </summary>
-        public const string DefaultFeedUrl = "";
+        public const string DefaultFeedUrl = "https://github.com/LittleBird319/MoneyGrove/releases/latest/download/update.json";
 
         public static Version Current { get { return typeof(Updater).Assembly.GetName().Version; } }
 

@@ -7,8 +7,8 @@ using System.Windows.Forms;
 [assembly: System.Reflection.AssemblyTitle("Money Grove")]
 [assembly: System.Reflection.AssemblyProduct("Money Grove")]
 [assembly: System.Reflection.AssemblyDescription("A budgeting app that leaves every choice with you. Grow your own way.")]
-[assembly: System.Reflection.AssemblyVersion("4.8.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("4.8.0.0")]
+[assembly: System.Reflection.AssemblyVersion("4.9.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("4.9.0.0")]
 
 namespace MoneyGrove
 {
@@ -17,8 +17,8 @@ namespace MoneyGrove
         // Version numbers go 0.1, 0.2 ... 0.9, then 1.0, 1.1 ... 1.9, then 2.0, and so on:
         // one digit after the point, and after .9 the number before the point goes up.
         // Keep AssemblyVersion above in step (0.2 is written 0.2.0.0 there).
-        public const string VersionNumber = "4.8";
-        public const string Version = VersionNumber + " (stage 13)";
+        public const string VersionNumber = "4.9";
+        public const string Version = VersionNumber + " (stage 14)";
 
         [System.Runtime.InteropServices.DllImport("user32.dll")]
         static extern bool SetProcessDPIAware();

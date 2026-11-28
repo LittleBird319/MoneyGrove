@@ -2,8 +2,8 @@
 # Builds Money Grove.exe (for .NET Framework 4.8, built into Windows 10 and 11),
 # the installer, and update.json for the updater.
 # Needs Mono (mcs) and NSIS (makensis).
-# Optional: UPDATE_BASE_URL = the https address where the installer will be uploaded,
-#   for example https://github.com/OWNER/money-grove/releases/download/v0.1.1
+# Optional: UPDATE_BASE_URL = the https address where the installer will be uploaded.
+#   The default is this version's GitHub release: https://github.com/LittleBird319/MoneyGrove/releases/download/vVERSION
 set -e
 cd "$(dirname "$0")"
 SRC=src; [ -d src ] || SRC=.
@@ -21,18 +21,19 @@ if command -v makensis >/dev/null 2>&1 && [ -f installer/MoneyGrove.nsi ]; then
   makensis -V2 -DVERSION="$VERSION" -DBUILD="$(pwd)/build" -DOUTDIR="$(pwd)/dist" installer/MoneyGrove.nsi
   SETUP="dist/Money Grove Setup $VERSION.exe"
   echo "Built $SETUP"
-  # update.json is only needed once updates are turned on (Updater.Enabled) and an upload address is chosen.
-  [ -n "$UPDATE_BASE_URL" ] || exit 0
-  SHA=$(sha256sum "$SETUP" | cut -c1-64)
-  BASE=${UPDATE_BASE_URL:-https://REPLACE-WITH-UPLOAD-ADDRESS}
-  NAME=$(echo "Money Grove Setup $VERSION.exe" | sed 's/ /%20/g')
+  # Release files: GitHub changes spaces in uploaded file names, so the copy that gets attached to the
+  # release has none, and update.json points at that copy.
+  ASSET="MoneyGrove-Setup-$VERSION.exe"
+  cp "$SETUP" "dist/$ASSET"
+  SHA=$(sha256sum "dist/$ASSET" | cut -c1-64)
+  BASE=${UPDATE_BASE_URL:-https://github.com/LittleBird319/MoneyGrove/releases/download/v$VERSION}
   cat > dist/update.json <<JSON
 {
   "Version": "$VERSION",
   "Notes": "See What's new in the Help menu after updating.",
-  "InstallerUrl": "$BASE/$NAME",
+  "InstallerUrl": "$BASE/$ASSET",
   "Sha256": "$SHA"
 }
 JSON
-  echo "Built dist/update.json"
+  echo "Built dist/$ASSET and dist/update.json"
 fi
