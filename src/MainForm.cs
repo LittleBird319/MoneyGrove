@@ -268,7 +268,7 @@ namespace MoneyGrove
             // Help
             c.Add("help", S.MenuHelp, S.HelpHelp, Keys.F1, Areas.Anywhere, ShowHelp);
             c.Add("readme", S.MenuReadMe, S.HelpReadMe, Keys.F2, Areas.Anywhere, ShowReadMe);
-            c.Add("whatsnew", S.MenuWhatsNew, S.HelpWhatsNew, Keys.F3, Areas.Anywhere, () => { using (var h = new HelpForm(S.WhatsNewText, S.WhatsNewTitle)) h.ShowDialog(this); });
+            c.Add("whatsnew", S.MenuWhatsNew, S.HelpWhatsNew, Keys.F3, Areas.Anywhere, () => { if (OpenHelpPage("whats-new")) return; using (var h = new HelpForm(S.WhatsNewText, S.WhatsNewTitle)) h.ShowDialog(this); });
             c.Add("checkupdates", S.MenuCheckUpdates, S.HelpCheckUpdates, Keys.None, Areas.Anywhere, () => CheckForUpdates(true), () => !_checking);
             c.Add("autoupdates", S.MenuCheckAtStart, S.HelpCheckAtStart, Keys.None, Areas.Anywhere, ToggleUpdateCheck);
             c.Add("soundcheck", S.MenuSoundCheck, S.HelpSoundCheck, Keys.None, Areas.Anywhere, () =>
@@ -3056,8 +3056,23 @@ namespace MoneyGrove
             Speech.Say(S.BasketOrderSaid(basket, to + 1, order.Count));
         }
 
+        /// <summary>Opens the help page (with headings to move between) in the web browser. False if it isn't there or no browser opens it.</summary>
+        bool OpenHelpPage(string anchor)
+        {
+            try
+            {
+                string page = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Money Grove Help.html");
+                if (!File.Exists(page)) return false;
+                string address = new Uri(page).AbsoluteUri + (anchor == null ? "" : "#" + anchor);
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(address) { UseShellExecute = true });
+                return true;
+            }
+            catch (Exception) { return false; }
+        }
+
         void ShowReadMe()
         {
+            if (OpenHelpPage(null)) return;
             // The read me is installed next to Money Grove itself.
             string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "README.txt");
             string text;
@@ -3108,6 +3123,7 @@ namespace MoneyGrove
 
         void ShowHelp()
         {
+            if (OpenHelpPage("keys")) return;
             string text = S.HelpIntro(_area) + Environment.NewLine + _cmds.ShortcutList(_area) + S.HelpMore;
             using (var h = new HelpForm(text)) h.ShowDialog(this);
         }

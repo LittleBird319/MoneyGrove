@@ -16,6 +16,7 @@ mcs -target:winexe -langversion:7 -optimize+ -nowarn:162,429 -nostdlib \
   $(for f in sounds/*.wav; do n=$(basename "$f"); printf -- '-resource:%s,MoneyGrove.Sounds.%s ' "$f" "$n"; done) \
   -out:"build/Money Grove.exe" $SRC/*.cs
 cp $SRC/App.config "build/Money Grove.exe.config"
+[ -f "help/Money Grove Help.html" ] && cp "help/Money Grove Help.html" build/
 
 if command -v makensis >/dev/null 2>&1 && [ -f installer/MoneyGrove.nsi ]; then
   makensis -V2 -DVERSION="$VERSION" -DBUILD="$(pwd)/build" -DOUTDIR="$(pwd)/dist" installer/MoneyGrove.nsi

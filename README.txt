@@ -67,7 +67,7 @@ Entries dated later: a transaction can be entered ahead of time, such as money t
 
 == Keys ==
 
-These work in the main window. Every one is also in the menus (press Alt), with its key shown beside it. F1 opens help with the full list for the screen you're on, F2 opens this read me (also Help, Read me), and F3 opens What's new (Help, What's new).
+These work in the main window. Every one is also in the menus (press Alt), with its key shown beside it. F1 opens this help page at the keys, F2 opens it at the top (also Help, Read me), and F3 opens What's new (Help, What's new).
 
 Enter: open the selected account (Home), or change the selected transaction (account screen).
 Escape: back to Home.

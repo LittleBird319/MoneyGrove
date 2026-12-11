@@ -2025,6 +2025,8 @@ namespace MoneyGrove
 
         public const string WhatsNewText =
             "What's new in Money Grove\n\n"
+            + "Version 4.10: help in a web page\n"
+            + "Help is now a web page with headings, so you can move through it with H in your screen reader, or pick a section from the contents list. F1 opens it at the keys, F2 at the top and F3 at What's new. It opens in your web browser; close the tab and you are back in Money Grove.\n\n"
             + "Version 4.9: updates\n"
             + "Money Grove can now update itself. Help, Check for updates looks for a newer version and tells you what's new in it; nothing is downloaded or installed unless you choose Install now. Installing saves and backs up your budget first, closes Money Grove, installs, and opens it again, and it never changes your budgets or settings. The download is checked against its published fingerprint before it runs. There's also a choice to look each time Money Grove opens, in Settings and in the Help menu, off to start with. Money Grove goes online only for these checks. If you have an earlier version, run this version's installer once by hand; after that, updates come from inside Money Grove.\n\n"
             + "Version 4.8: sounds when money moves\n"
