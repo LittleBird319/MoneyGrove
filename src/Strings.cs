@@ -2025,6 +2025,8 @@ namespace MoneyGrove
 
         public const string WhatsNewText =
             "What's new in Money Grove\n\n"
+            + "Version 4.11: an update fix\n"
+            + "Money Grove 4.10 told its updater it was still 4.9, so it would have gone on offering 4.10 after you had it. It now knows its own version.\n\n"
             + "Version 4.10: help in a web page\n"
             + "Help is now a web page with headings, so you can move through it with H in your screen reader, or pick a section from the contents list. F1 opens it at the keys, F2 at the top and F3 at What's new. It opens in your web browser; close the tab and you are back in Money Grove.\n\n"
             + "Version 4.9: updates\n"
