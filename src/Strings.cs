@@ -272,6 +272,19 @@ namespace MoneyGrove
         public const string StartingBalanceLabel = "&Starting balance:";
         public const string StartingOwedLabel = "&Starting amount owed:";
         public const string AsOfLabel = "&As of:";
+        // A new account from a statement or Money Talks file starts just before the file's first transaction.
+        public const string FileStartBalanceLabel = "Balance before the &file's first transaction:";
+        public const string FileStartOwedLabel = "Amount owed before the &file's first transaction:";
+        public const string FileStartDateLabel = "&Starting date (the file's first transaction):";
+        public static string FromFileExplanation(DateTime first)
+        {
+            return "The account starts on " + first.ToString("dddd, MMMM d, yyyy") + ", the date of the file's first transaction, and every transaction in the file is added after that. "
+                + "So the balance is what was in the account just before that first transaction, not what's in it now. Money Grove filled it in from the file: change it only if it's wrong.";
+        }
+        public static string FromFileBalanceHelp(DateTime first)
+        {
+            return "What was in the account just before " + first.ToString("MMMM d, yyyy") + ", before the file's first transaction. Not today's balance: the file's transactions are added to it.";
+        }
         public const string CreditLimitLabel = "Credit &limit:";
         public const string BufferLabel = "Safety &buffer, warn me below:";
         public const string BufferCreditLabel = "Safety &buffer, warn me when available credit is below:";
@@ -2025,6 +2038,8 @@ namespace MoneyGrove
 
         public const string WhatsNewText =
             "What's new in Money Grove\n\n"
+            + "Version 4.12: clearer questions for a new account from a file\n"
+            + "When a statement or Money Talks file becomes a new account, the form now says what it wants: the balance just before the file's first transaction, and that transaction's date. It used to ask how much is in the account now, and left the balance from the file out, which could make the account's total wrong. The balance from the file is now filled in for you to check.\n\n"
             + "Version 4.11: an update fix\n"
             + "Money Grove 4.10 told its updater it was still 4.9, so it would have gone on offering 4.10 after you had it. It now knows its own version.\n\n"
             + "Version 4.10: help in a web page\n"

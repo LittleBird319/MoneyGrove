@@ -16,9 +16,11 @@ namespace MoneyGrove
         readonly TextBox _buffer = new TextBox();
         readonly TextBox _rate = new TextBox { AccessibleDescription = S.InterestRateHelp };
         readonly TextBox _monthly = new TextBox { AccessibleDescription = S.InterestMonthlyHelp };
-        readonly Label _balanceLabel, _bufferLabel;
+        readonly Label _balanceLabel, _bufferLabel, _asOfLabel;
         readonly RowLayout _rows;
         readonly bool _isNew;
+        /// <summary>A new account filled in from a statement or Money Talks file: its balance is the one just before the file's first transaction.</summary>
+        readonly bool _fromFile;
         /// <summary>Adding a card or loan with no interest set, the reminder to add it was answered (so it isn't asked again).</summary>
         bool _rateReminded;
 
@@ -27,13 +29,15 @@ namespace MoneyGrove
         {
             _rows = rows;
             _isNew = isNew ?? account == null;
+            _fromFile = _isNew && account != null;
             account = account ?? new Account();
 
             rows.AddRow(S.AccountNameLabel, _name);
             foreach (var t in AccountTypes.All) _type.Items.Add(S.AccountTypeName(t));
             rows.AddRow(S.AccountTypeLabel, _type);
             _balanceLabel = rows.AddRow(S.BalanceNowLabel, _balance);
-            rows.AddRow(S.AsOfLabel, _asOf);
+            _asOfLabel = rows.AddRow(_fromFile ? S.FileStartDateLabel : S.AsOfLabel, _asOf);
+            if (_fromFile) rows.AddText(S.FromFileExplanation(Account.ParseDate(account.StartingDate)));
             rows.AddRow(S.CreditLimitLabel, _limit);
             rows.AddRow(S.InterestRateLabel, _rate);
             rows.AddRow(S.InterestMonthlyLabel, _monthly);
@@ -43,7 +47,8 @@ namespace MoneyGrove
             _name.Text = account.Name;
             _type.SelectedIndex = Math.Max(0, Array.IndexOf(AccountTypes.All, account.Type));
             decimal start = account.IsCredit ? -account.StartingBalance : account.StartingBalance;
-            _balance.Text = _isNew ? "" : start.ToString("0.00");
+            // From a file, the balance is the one the file gave (or worked back from its ending balance): shown to check.
+            _balance.Text = _isNew && !_fromFile ? "" : start.ToString("0.00");
             _asOf.Value = Account.ParseDate(account.StartingDate);
             _limit.Text = account.CreditLimit > 0 ? Money.ForEditing(account.CreditLimit) : "";
             _buffer.Text = (account.Buffer < 0 ? "-" : "") + Money.ForEditing(account.Buffer);
@@ -61,8 +66,10 @@ namespace MoneyGrove
         {
             bool owed = SelectedType == AccountTypes.CreditCard || SelectedType == AccountTypes.Loan;
             bool card = SelectedType == AccountTypes.CreditCard;
-            _balanceLabel.Text = _isNew ? (owed ? S.OwedNowLabel : S.BalanceNowLabel) : (owed ? S.StartingOwedLabel : S.StartingBalanceLabel);
+            _balanceLabel.Text = _fromFile ? (owed ? S.FileStartOwedLabel : S.FileStartBalanceLabel)
+                : _isNew ? (owed ? S.OwedNowLabel : S.BalanceNowLabel) : (owed ? S.StartingOwedLabel : S.StartingBalanceLabel);
             _balance.AccessibleName = _balanceLabel.Text.Replace("&", "").TrimEnd(':');
+            if (_fromFile) _balance.AccessibleDescription = S.FromFileBalanceHelp(_asOf.Value);
             _bufferLabel.Text = card ? S.BufferCreditLabel : S.BufferLabel;
             _buffer.AccessibleName = _bufferLabel.Text.Replace("&", "").TrimEnd(':');
             _rows.SetRowVisible(_limit, card);
