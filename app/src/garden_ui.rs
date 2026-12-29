@@ -15,9 +15,10 @@ use tiny_skia::Pixmap;
 use wxdragon::prelude::*;
 
 pub struct Garden {
-    pub host: ScrolledWindow,
-    pic: StaticBitmap,
-    timer: Timer<ScrolledWindow>,
+    /// The picture itself, straight on the window: a still picture never takes the keyboard focus, where a
+    /// scrolling panel around it was a stop for Tab ("panel", and nothing more).
+    pub host: StaticBitmap,
+    timer: Timer<StaticBitmap>,
     fonts: Option<Fonts>,
     state: RefCell<State>,
 }
@@ -46,18 +47,13 @@ fn load_fonts() -> Option<Fonts> {
 
 impl Garden {
     pub fn new(parent: &Panel) -> Self {
-        let host = ScrolledWindow::builder(parent).build();
-        host.set_scroll_rate(0, 20);
-        // Never a stop for Tab or the screen reader: the picture is for looking at, and W says what's in it.
-        host.set_can_focus(false);
         // It must start with a picture: a single dot the window color, replaced as soon as the garden is drawn.
         let blank = Bitmap::from_rgba(&[255, 255, 255, 0], 1, 1).expect("a one-dot picture");
-        let pic = StaticBitmap::builder(&host).with_bitmap(Some(blank)).build();
-        pic.set_can_focus(false);
-        crate::winsys::set_accessible_name(pic.get_handle(), s::GARDEN_NAME);
+        let host = StaticBitmap::builder(parent).with_bitmap(Some(blank)).build();
+        crate::winsys::set_accessible_name(host.get_handle(), s::GARDEN_NAME);
         let timer = Timer::new(&host);
         host.show(false);
-        Self { host, pic, timer, fonts: load_fonts(), state: RefCell::new(State::default()) }
+        Self { host, timer, fonts: load_fonts(), state: RefCell::new(State::default()) }
     }
 
     pub fn wire(&self) {
@@ -121,7 +117,7 @@ impl Garden {
         }
         let data = garden::rgba(&pm);
         if let Some(bmp) = Bitmap::from_rgba(&data, pm.width(), pm.height()) {
-            self.pic.set_bitmap(&bmp);
+            self.host.set_bitmap(&bmp);
         }
     }
 
@@ -170,12 +166,19 @@ impl Garden {
             self.state.borrow_mut().width = width;
             app.relayout();
         }
-        let k = self.wanted_scale(app);
+        // As large as the text size asks, but small enough that all of it fits the window's height, since the
+        // picture doesn't scroll.
+        let mut k = self.wanted_scale(app);
+        let room = (app.frame.get_client_size().height - 30).max(200) as f32;
+        let tall = app.with_budget(|b| garden::content_height(b, (width - 4) as f32 / k)).unwrap_or(0.0) + 10.0;
+        if tall * k > room {
+            k = (room / tall).max(0.5);
+        }
         let colors = garden::colors_for(is_dark(dark_choice.as_deref()), high_contrast());
         let trouble = self.state.borrow().trouble;
         let opts = Options { colors, numbers_only, bird_off, save_trouble: trouble };
-        // Laid out for the panel's inside width, less the scroll bar, at the base size.
-        let inside = (self.host.get_client_size().width.max(width - 20) - 4).max(100) as f32 / k;
+        // Laid out for the picture's width, at the base size.
+        let inside = ((width - 4).max(100) as f32 / k).max(100.0);
         let Some(scene) = app.with_budget(|b| garden::layout(b, &opts, inside)) else { return };
         let (w, h) = ((scene.width * k).ceil() as u32, (scene.height * k).ceil() as u32 + 10);
         let Some(mut base) = scene.render(k, w, h) else { return };
@@ -189,17 +192,8 @@ impl Garden {
             s.scale = k;
         }
         self.show_frame();
-        self.pic.set_size(Size::new(w as i32, h as i32));
-        let (_, y) = self.host.get_view_start();
-        self.host.set_scrollbars(wxdragon::widgets::scrolled_window::ScrollBarConfig {
-            pixels_per_unit_x: 0,
-            pixels_per_unit_y: 20,
-            no_units_x: 0,
-            no_units_y: (h as i32 + 19) / 20,
-            x_pos: 0,
-            y_pos: y,
-            no_refresh: false,
-        });
+        self.host.set_min_size(Size::new(w as i32, h as i32));
+        app.relayout();
     }
 
     /// The last save worked or didn't: a twig comes loose from the nest until a save works again.

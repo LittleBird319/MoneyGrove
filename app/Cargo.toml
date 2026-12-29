@@ -1,6 +1,6 @@
 [package]
 name = "moneygrove"
-version = "5.0.0"
+version = "5.0.1"
 edition = "2024"
 description = "Money Grove, a talking budget"
 

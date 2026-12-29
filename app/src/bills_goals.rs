@@ -68,7 +68,11 @@ impl App {
 
     /// N on Bills and income.
     pub fn new_recurring_cmd(self: &Rc<Self>) {
-        self.new_recurring(None, None);
+        // It starts in the account being worked with: the one open, chosen on Home, or the chosen bill's.
+        let account_id = self.context_account(false);
+        let remind_days = self.with_budget(|b| b.settings.default_remind_days).unwrap_or_default();
+        let prefill = account_id.is_some().then(|| Recurring { account_id, remind_days, ..Recurring::default() });
+        self.new_recurring(prefill, None);
     }
 
     /// Adding a bill, income or repeating transfer; `link_txn` is the transaction it was made from.

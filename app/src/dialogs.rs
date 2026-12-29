@@ -229,6 +229,10 @@ impl Rows {
 
 /// Shows or hides a row, and lays the form out again.
 fn show_row<W: WxWidget>(dialog: &Dialog, label: &StaticText, field: &W, show: bool) {
+    // Laid out only when something changed: a layout for every row made the forms slow to open.
+    if field.is_shown() == show && label.is_shown() == show {
+        return;
+    }
     label.show(show);
     field.show(show);
     dialog.layout();

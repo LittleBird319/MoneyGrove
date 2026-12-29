@@ -428,7 +428,7 @@ impl App {
         let garden = garden_ui::Garden::new(&panel);
         let row = BoxSizer::builder(Orientation::Horizontal).build();
         row.add_sizer(&sizer, 1, SizerFlag::Expand, 0);
-        row.add(&garden.host, 0, SizerFlag::Expand | SizerFlag::Top | SizerFlag::Bottom | SizerFlag::Right, 12);
+        row.add(&garden.host, 0, SizerFlag::Top | SizerFlag::Right, 12);
         panel.set_sizer(row, true);
         let outer = BoxSizer::builder(Orientation::Vertical).build();
         outer.add(&panel, 1, SizerFlag::Expand, 0);

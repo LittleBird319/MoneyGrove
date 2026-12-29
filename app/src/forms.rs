@@ -20,16 +20,18 @@ use crate::{
 
 const KINDS: [&str; 3] = [rec_kinds::BILL, rec_kinds::INCOME, rec_kinds::TRANSFER];
 
-fn number_list(dialog: &Dialog, from: i32, to: i32) -> Choice {
-    Choice::builder(dialog).with_choices((from..=to).map(|i| i.to_string()).collect()).build()
+/// A number box: up and down arrows change it, or the number can be typed. A drop-down of every number was
+/// slow to open with a screen reader, which hears each of hundreds of items being added.
+fn number_list(dialog: &Dialog, from: i32, to: i32) -> SpinCtrl {
+    SpinCtrl::builder(dialog).with_range(from, to).build()
 }
 
-fn num(c: &Choice, from: i32) -> i32 {
-    from + c.get_selection().map_or(0, |i| i as i32)
+fn num(c: &SpinCtrl, from: i32) -> i32 {
+    c.value().max(from)
 }
 
-fn set_num(c: &Choice, from: i32, to: i32, value: i32) {
-    c.set_selection((value.clamp(from, to) - from) as u32);
+fn set_num(c: &SpinCtrl, from: i32, to: i32, value: i32) {
+    c.set_value(value.clamp(from, to));
 }
 
 fn pick(c: &Choice) -> usize {
@@ -37,10 +39,17 @@ fn pick(c: &Choice) -> usize {
 }
 
 fn show_row<W: WxWidget>(dialog: &Dialog, label: Option<&StaticText>, field: &W, show: bool) {
+    // Only shown or hidden here: the form is laid out once, after all its rows are set, since laying it out
+    // after every row made opening it slow.
+    let _ = dialog;
     if let Some(l) = label {
         l.show(show);
     }
     field.show(show);
+}
+
+/// Lays a form out again after rows were shown or hidden.
+fn relayout(dialog: &Dialog) {
     dialog.layout();
     dialog.fit();
 }
@@ -110,6 +119,12 @@ pub fn bill(parent: &dyn WxWidget, b: &Budget, existing: Option<&Recurring>, pre
     }
     let kind = Choice::builder(&dialog).with_choices(KINDS.iter().map(|k| s::rec_kind_name(k).to_owned()).collect()).build();
     rows.row(s::REC_KIND_LABEL, &kind);
+    // Which account comes straight after what kind it is, so it isn't missed in a shared budget.
+    let names: Vec<String> = accounts.iter().map(|a| a.name.clone()).collect();
+    let account = Choice::builder(&dialog).with_choices(names.clone()).build();
+    let account_label = rows.row(s::REC_ACCOUNT_BILL_LABEL, &account);
+    let to = Choice::builder(&dialog).with_choices(names).build();
+    let to_label = rows.row(s::REC_TO_LABEL, &to);
     let name = TextCtrl::builder(&dialog).with_value(&r.name).build();
     rows.row(s::REC_NAME_LABEL, &name);
     let amount = TextCtrl::builder(&dialog).build();
@@ -118,11 +133,6 @@ pub fn bill(parent: &dyn WxWidget, b: &Budget, existing: Option<&Recurring>, pre
     rows.wide(&varies);
     let suggest = Button::builder(&dialog).with_label(s::SUGGEST_BUTTON).build();
     rows.wide(&suggest);
-    let names: Vec<String> = accounts.iter().map(|a| a.name.clone()).collect();
-    let account = Choice::builder(&dialog).with_choices(names.clone()).build();
-    let account_label = rows.row(s::REC_ACCOUNT_BILL_LABEL, &account);
-    let to = Choice::builder(&dialog).with_choices(names).build();
-    let to_label = rows.row(s::REC_TO_LABEL, &to);
     // No Windows auto-complete: on an editable drop-down it stops screen readers from echoing typing.
     let category = ComboBox::builder(&dialog).with_choices(ledger::known_categories(&b)).build();
     let category_label = rows.row(s::REC_CATEGORY_LABEL, &category);
@@ -201,6 +211,7 @@ pub fn bill(parent: &dyn WxWidget, b: &Budget, existing: Option<&Recurring>, pre
         show_row(&dialog, None, &last_day, twice || (months && (offer_last_day || last_day.is_checked())));
         show_row(&dialog, None, &first_of_month, months);
         last_day.set_label(if twice { s::REC_SECOND_IS_LAST_CHECK } else { s::REC_LAST_DAY_CHECK });
+        relayout(&dialog);
     };
     update();
     let u = update.clone();
@@ -262,7 +273,7 @@ pub fn bill(parent: &dyn WxWidget, b: &Budget, existing: Option<&Recurring>, pre
     if from_transaction {
         frequency.set_tooltip(s::REPEAT_INTRO);
         start_at(&frequency);
-    } else if existing.is_none() && prefill.is_none() {
+    } else if existing.is_none() && (prefill.is_none() || !from_transaction) {
         start_at(&kind);
     } else {
         start_at(&amount);
@@ -376,6 +387,7 @@ pub fn goal(parent: &dyn WxWidget, b: &Budget, existing: Option<&Goal>, prefill:
             show_row(&dialog, Some(&bill_label), &bill, is_bill && has_bills);
             show_row(&dialog, None, &whole, !debt);
             show_row(&dialog, Some(&date_label), &date.ctrl, has_date.is_checked());
+            relayout(&dialog);
             if debt
                 && target.get_value().trim().is_empty()
                 && let Some(a) = account.get_selection().and_then(|i| accounts.get(i as usize))
@@ -535,6 +547,7 @@ pub fn calculator(parent: &dyn WxWidget, b: &Budget, start: Option<&Goal>) {
         let how_long = mode.get_selection() == Some(0);
         show_row(&dialog, Some(&monthly_label), &monthly, how_long);
         show_row(&dialog, Some(&months_label), &months, !how_long);
+        relayout(&dialog);
     };
     update();
     let u = update.clone();

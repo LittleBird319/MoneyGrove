@@ -1,7 +1,15 @@
 Money Grove
 Grow your own way.
 
-Version 5.0. Money Grove has been rewritten in Rust. It's faster, uses less memory, and needs nothing else installed. It reads and writes the same budget files and keeps the same settings, so it carries on where 4.x left off. It has its core (accounts, transactions, clearing, transfers and the overdraw warning), bills and income, sounds, baskets and goals, leftovers at the end of the month, importing statements (PDF, CSV, OFX, QFX, QIF and Money Talks), reports, pictures for sighted users, a practice budget, its own voice for when a screen reader stops working, a password for your budget, and sharing a budget with someone, one at a time.
+Version 5.0.1. Money Grove has been rewritten in Rust. It's faster, uses less memory, and needs nothing else installed. It reads and writes the same budget files and keeps the same settings, so it carries on where 4.x left off. It has its core (accounts, transactions, clearing, transfers and the overdraw warning), bills and income, sounds, baskets and goals, leftovers at the end of the month, importing statements (PDF, CSV, OFX, QFX, QIF and Money Talks), reports, pictures for sighted users, a practice budget, its own voice for when a screen reader stops working, a password for your budget, and sharing a budget with someone, one at a time.
+
+
+== What's new in 5.0.1 ==
+
+- Bills and income open faster: N, and editing one, no longer lay the window out again for every row.
+- A new bill, income or transfer starts in the account you're working with: the one you have open, the one chosen on Home, or the chosen bill's account. The Account box now comes right after Kind, so it's easy to find in a shared budget.
+- The how-many-days boxes in the bill window are number boxes now (type a number, or use the up and down arrows) instead of long lists, which made the window slow to open with a screen reader.
+- Tab no longer stops on the picture beside the list (JAWS said "panel"). The picture now fits the window's height instead of scrolling.
 
 
 == What's new in 5.0 ==
