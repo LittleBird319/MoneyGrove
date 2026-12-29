@@ -1,0 +1,23 @@
+[package]
+name = "moneygrove_core"
+version = "0.1.0"
+edition = "2024"
+description = "Money Grove's budget without windows: files, money, dates and words"
+
+[dependencies]
+aes = "0.8"
+base64 = "0.22"
+cbc = { version = "0.1", features = ["alloc"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+flate2 = "1.1.11"
+hmac = "0.12"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+rand = "0.9"
+regex = "1"
+rust_decimal = { version = "1", features = ["serde-with-arbitrary-precision", "maths"] }
+rust_decimal_macros = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
+sha2 = "0.10"
+ab_glyph = "0.2"
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }

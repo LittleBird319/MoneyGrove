@@ -1,0 +1,2 @@
+use moneygrove_core::{icon_art, pictures};
+fn main() { for w in "dog food|Netflix|SSI|student loan|gas company|Gas|Walmart groceries|pharmacies|dogs|Café Olé|Pizza Place|Corner Market|Fuel Stop|Drugstore|Paycheck|Electric|Rent|cat|xyz|Personal care|Phone and internet|Dining out|Subscriptions|Transportation|Housing:Rent|AT&T|T-Mobile|h&r block|Birthday gift|church tithe|".split('|') { println!("{w} => {} / {}", icon_art::find(w).unwrap_or("none"), icon_art::describe(pictures::guess(w, "").unwrap_or("x"))); } }
